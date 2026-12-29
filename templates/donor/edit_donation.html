@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Donation | FoodLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f3f8f4;
+            margin: 0;
+            padding: 35px 18px;
+            font-family: Arial, sans-serif;
+            color: #24352a;
+        }
+
+        .donation-container {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #218838;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-heading h1 {
+            color: #218838;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #718078;
+            line-height: 1.6;
+        }
+
+        .form-section {
+            margin-bottom: 22px;
+        }
+
+        .form-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #344b3b;
+        }
+
+        .form-section input,
+        .form-section select,
+        .form-section textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce7df;
+            border-radius: 9px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: #fbfdfb;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-section input:focus,
+        .form-section select:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #218838;
+            box-shadow: 0 0 0 3px rgba(33,136,56,0.10);
+        }
+
+        .form-section textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #218838;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #176b2c;
+        }
+
+        .message {
+            background: #fff3cd;
+            color: #765b00;
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="donation-container">
+
+    <a class="back-link" href="{{ url_for('donor.my_donations') }}">
+        ← Back to My Donations
+    </a>
+
+    <div class="form-card">
+
+        <div class="form-heading">
+            <h1>✏️ Edit Food Donation</h1>
+            <p>Update your food details to keep your donation information accurate.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <div class="form-section">
+                <label>Food Name *</label>
+                <input type="text" name="food_name"
+                       value="{{ donation.food_name }}" required>
+            </div>
+
+            <div class="form-section">
+                <label>Food Category</label>
+                <select name="category">
+                    <option value="">Select Category</option>
+                    <option value="Vegetarian" {% if donation.category == "Vegetarian" %}selected{% endif %}>Vegetarian</option>
+                    <option value="Non-Vegetarian" {% if donation.category == "Non-Vegetarian" %}selected{% endif %}>Non-Vegetarian</option>
+                    <option value="Bakery" {% if donation.category == "Bakery" %}selected{% endif %}>Bakery</option>
+                    <option value="Fruits" {% if donation.category == "Fruits" %}selected{% endif %}>Fruits</option>
+                    <option value="Other" {% if donation.category == "Other" %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label>Quantity *</label>
+                <input type="number" name="quantity"
+                       value="{{ donation.quantity }}" min="1" required>
+            </div>
+
+            <div class="form-section">
+                <label>Description</label>
+                <textarea name="description" rows="3">{{ donation.description or "" }}</textarea>
+            </div>
+
+            <div class="form-section">
+                <label>Prepared Date and Time</label>
+                <input type="datetime-local" name="prepared_at"
+                       value="{{ donation.prepared_at.strftime('%Y-%m-%dT%H:%M') if donation.prepared_at else '' }}">
+            </div>
+
+            <div class="form-section">
+                <label>Pickup Deadline</label>
+                <input type="datetime-local" name="pickup_deadline"
+                       value="{{ donation.pickup_deadline.strftime('%Y-%m-%dT%H:%M') if donation.pickup_deadline else '' }}">
+            </div>
+
+            <div class="form-section">
+                <label>Storage Condition</label>
+                <select name="storage_condition">
+                    <option value="">Select Storage Condition</option>
+                    <option value="Room Temperature" {% if donation.storage_condition == "Room Temperature" %}selected{% endif %}>Room Temperature</option>
+                    <option value="Refrigerated" {% if donation.storage_condition == "Refrigerated" %}selected{% endif %}>Refrigerated</option>
+                    <option value="Frozen" {% if donation.storage_condition == "Frozen" %}selected{% endif %}>Frozen</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label>Allergens</label>
+                <textarea name="allergens" rows="2">{{ donation.allergens or "" }}</textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Update Donation →
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
+

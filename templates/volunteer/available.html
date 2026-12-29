@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Deliveries | FoodLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f4f8f5;
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            color: #26352b;
+        }
+
+        .page-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .top-section h1 {
+            color: #218838;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            color: #218838;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .intro {
+            color: #68756b;
+            margin-top: 0;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #e5eee7;
+            transition: transform 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .food-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .task-card h3 {
+            color: #218838;
+            margin: 5px 0 18px;
+            font-size: 21px;
+        }
+
+        .task-detail {
+            padding: 10px 0;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .task-detail strong {
+            color: #35473a;
+        }
+
+        .claim-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #218838;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .claim-btn:hover {
+            background: #176b2b;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-box h3 {
+            color: #218838;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 15px;
+            }
+
+            .top-section h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <div class="top-section">
+        <div>
+            <h1>🚚 Available Deliveries</h1>
+            <p class="intro">Help deliver surplus food to people who need it.</p>
+        </div>
+
+        <a class="back-link" href="{{ url_for('auth.dashboard') }}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% for task, donation in tasks %}
+
+    <div class="task-grid">
+        <div class="task-card">
+
+            <div class="food-icon">🍱</div>
+
+            <h3>{{ donation.food_name }}</h3>
+
+            <div class="task-detail">
+                <strong>Quantity:</strong> {{ task.quantity_requested }}
+            </div>
+
+            <div class="task-detail">
+                <strong>Category:</strong> {{ donation.category }}
+            </div>
+
+            <div class="task-detail">
+                <strong>Pickup deadline:</strong> {{ donation.pickup_deadline }}
+            </div>
+
+            <div class="task-detail">
+                <strong>Storage:</strong> {{ donation.storage_condition }}
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('volunteer.claim_delivery', request_id=task.request_id) }}">
+
+                <button type="submit" class="claim-btn">
+                    Claim Delivery →
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <div class="empty-box">
+        <div style="font-size: 45px;">📦</div>
+        <h3>No Available Deliveries</h3>
+        <p>There are no delivery tasks available right now. Please check again later.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+
+

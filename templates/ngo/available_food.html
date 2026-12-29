@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Food | FoodLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f3f8f4;
+            margin: 0;
+            padding: 35px 18px;
+            font-family: Arial, sans-serif;
+            color: #24352a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            color: #218838;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .page-heading {
+            margin: 25px 0;
+        }
+
+        .page-heading h1 {
+            color: #218838;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #718078;
+            line-height: 1.6;
+        }
+
+        .food-card {
+            background: white;
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 16px;
+            border: 1px solid #e8f0e9;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+        }
+
+        .food-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #edf2ee;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+        }
+
+        .food-header h2 {
+            color: #218838;
+            margin: 0;
+        }
+
+        .available-tag {
+            background: #e1f3e5;
+            color: #218838;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            background: #f8fbf8;
+            padding: 13px;
+            border-radius: 9px;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 13px;
+            color: #52675a;
+            margin-bottom: 5px;
+        }
+
+        .detail-item span {
+            font-size: 14px;
+            color: #263b2d;
+        }
+
+        .request-section {
+            background: #f0f8f1;
+            padding: 18px;
+            border-radius: 11px;
+            margin-top: 20px;
+        }
+
+        .request-section h3 {
+            color: #218838;
+            margin-top: 0;
+        }
+
+        .request-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .request-form input {
+            width: 160px;
+            padding: 12px;
+            border: 1px solid #dce7df;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 19px;
+            border: none;
+            border-radius: 8px;
+            background: #218838;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #176b2c;
+        }
+
+        .report-section {
+            border-top: 1px solid #e8eeee;
+            margin-top: 22px;
+            padding-top: 20px;
+        }
+
+        .report-section h3 {
+            color: #b52b2b;
+            margin-bottom: 7px;
+        }
+
+        .report-section p {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .report-form {
+            margin-top: 15px;
+            padding: 18px;
+            background: #fff7f6;
+            border: 1px solid #f4e3e1;
+            border-radius: 11px;
+        }
+
+        .report-form label {
+            display: block;
+            font-weight: bold;
+            margin: 12px 0 7px;
+            color: #493c3b;
+        }
+
+        .report-form select,
+        .report-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6d8d6;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .report-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .report-button {
+            background: #c62828;
+            margin-top: 15px;
+        }
+
+        .report-button:hover {
+            background: #a51f1f;
+        }
+
+        .message {
+            background: #e1f3e5;
+            color: #176b2c;
+            padding: 13px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            text-align: center;
+            color: #718078;
+        }
+
+        @media (max-width: 600px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .food-card {
+                padding: 18px;
+            }
+
+            .request-form input {
+                width: 100%;
+            }
+
+            .request-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-heading">
+        <h1>🍱 Available Food Donations</h1>
+        <p>Discover surplus food and request donations for your NGO.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% for donation in donations %}
+
+    <div class="food-card">
+
+        <div class="food-header">
+            <h2>{{ donation.food_name }}</h2>
+            <span class="available-tag">Available</span>
+        </div>
+
+        <div class="details">
+
+            <div class="detail-item">
+                <strong>Food Category</strong>
+                <span>{{ donation.category or "Not specified" }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Available Quantity</strong>
+                <span>{{ donation.quantity }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Description</strong>
+                <span>{{ donation.description or "No description" }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Pickup Deadline</strong>
+                <span>{{ donation.pickup_deadline or "Not specified" }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Storage Condition</strong>
+                <span>{{ donation.storage_condition or "Not specified" }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Allergens</strong>
+                <span>{{ donation.allergens or "Not specified" }}</span>
+            </div>
+
+        </div>
+
+        <div class="request-section">
+
+            <h3>🤝 Request This Food</h3>
+            <p>Enter the quantity your NGO needs.</p>
+
+            <form method="POST"
+                  action="{{ url_for('ngo.request_food', donation_id=donation.donation_id) }}"
+                  class="request-form">
+
+                <input type="number"
+                       name="quantity"
+                       min="1"
+                       max="{{ donation.quantity }}"
+                       required
+                       placeholder="Quantity">
+
+                <button type="submit">Request Food →</button>
+
+            </form>
+
+        </div>
+
+        <div class="report-section">
+
+            <h3>⚠️ Report Unsafe Food</h3>
+
+            <p>Report incorrect information or any food safety concerns.</p>
+
+            <form method="POST"
+                  action="{{ url_for('ngo.report_food', donation_id=donation.donation_id) }}"
+                  class="report-form">
+
+                <label>Reason for Report</label>
+
+                <select name="reason" required>
+                    <option value="">Select a reason</option>
+                    <option value="spoiled_food">Spoiled or expired food</option>
+                    <option value="wrong_ingredients">Wrong ingredients</option>
+                    <option value="allergen_misrepresentation">Incorrect allergen information</option>
+                    <option value="possible_contamination">Possible food contamination</option>
+                    <option value="false_information">False food information</option>
+                    <option value="other">Other concern</option>
+                </select>
+
+                <label>Describe the Problem</label>
+
+                <textarea name="description"
+                          required
+                          maxlength="2000"
+                          placeholder="Explain what seems unsafe or incorrect..."></textarea>
+
+                <button type="submit" class="report-button">
+                    Submit Safety Report
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No Available Food Donations 🍃</h3>
+        <p>There are no available donations right now. Please check again later.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+
+

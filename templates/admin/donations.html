@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLoop | Donation Monitoring</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7f2;
+            margin: 0;
+            padding: 25px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #176b35;
+        }
+
+        .back {
+            color: #176b35;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .donation-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e2f3e7;
+            color: #176b35;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Donation Monitoring 🍱</h1>
+
+    <p>View and monitor all food donations submitted on FoodLoop.</p>
+
+    <h3>Total Donations: {{ donations|length }}</h3>
+
+    {% for donation in donations %}
+
+    <div class="donation-card">
+
+        <h2>{{ donation.food_name }}</h2>
+
+        <p>
+            <strong>Donation ID:</strong>
+            {{ donation.donation_id }}
+        </p>
+
+        <p>
+            <strong>Donor ID:</strong>
+            {{ donation.donor_id }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ donation.category or "Not specified" }}
+        </p>
+
+        <p>
+            <strong>Quantity:</strong>
+            {{ donation.quantity }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ donation.description or "No description" }}
+        </p>
+
+        <p>
+            <strong>Prepared At:</strong>
+            {{ donation.prepared_at or "Not specified" }}
+        </p>
+
+        <p>
+            <strong>Pickup Deadline:</strong>
+            {{ donation.pickup_deadline or "Not specified" }}
+        </p>
+
+        <p>
+            <strong>Storage:</strong>
+            {{ donation.storage_condition or "Not specified" }}
+        </p>
+
+        <p>
+            <strong>Allergens:</strong>
+            {{ donation.allergens or "Not specified" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status">{{ donation.status }}</span>
+        </p>
+
+        <p>
+            <strong>Created At:</strong>
+            {{ donation.created_at }}
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No Donations Found</h3>
+        <p>Donations submitted by users will appear here.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

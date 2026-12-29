@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Food Donation | FoodLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f3f8f4;
+            margin: 0;
+            padding: 35px 18px;
+            font-family: Arial, sans-serif;
+            color: #24352a;
+        }
+
+        .donation-container {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #218838;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-heading h1 {
+            color: #218838;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #718078;
+            line-height: 1.6;
+        }
+
+        .form-section {
+            margin-bottom: 22px;
+        }
+
+        .form-section label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #344b3b;
+        }
+
+        .form-section input,
+        .form-section select,
+        .form-section textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce7df;
+            border-radius: 9px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: #fbfdfb;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-section input:focus,
+        .form-section select:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #218838;
+            box-shadow: 0 0 0 3px rgba(33,136,56,0.10);
+        }
+
+        .form-section textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #218838;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #176b2c;
+        }
+
+        .message {
+            background: #fff3cd;
+            color: #765b00;
+            padding: 13px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .required-note {
+            color: #718078;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="donation-container">
+
+    <a class="back-link" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <div class="form-card">
+
+        <div class="form-heading">
+            <h1>🍱 Donate Food</h1>
+            <p>Every meal shared makes a difference. Add your surplus food details below.</p>
+        </div>
+
+        <p class="required-note">Fields marked with * are required.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <div class="form-section">
+                <label>Food Name *</label>
+                <input type="text" name="food_name" required
+                       placeholder="Example: Vegetable Rice">
+            </div>
+
+            <div class="form-section">
+                <label>Food Category</label>
+                <select name="category">
+                    <option value="">Select Category</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Non-Vegetarian">Non-Vegetarian</option>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label>Quantity *</label>
+                <input type="number" name="quantity" min="1" required
+                       placeholder="Enter quantity">
+            </div>
+
+            <div class="form-section">
+                <label>Description</label>
+                <textarea name="description" rows="3"
+                          placeholder="Describe the food"></textarea>
+            </div>
+
+            <div class="form-section">
+                <label>Prepared Date and Time</label>
+                <input type="datetime-local" name="prepared_at">
+            </div>
+
+            <div class="form-section">
+                <label>Pickup Deadline</label>
+                <input type="datetime-local" name="pickup_deadline">
+            </div>
+
+            <div class="form-section">
+                <label>Storage Condition</label>
+                <select name="storage_condition">
+                    <option value="">Select Storage Condition</option>
+                    <option value="Room Temperature">Room Temperature</option>
+                    <option value="Refrigerated">Refrigerated</option>
+                    <option value="Frozen">Frozen</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label>Allergens</label>
+                <textarea name="allergens" rows="2"
+                          placeholder="Example: Nuts, milk, gluten"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Food Donation →
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
+

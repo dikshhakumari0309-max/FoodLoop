@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard | FoodLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f5f9f6;
+            font-family: Arial, sans-serif;
+            color: #26382c;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            color: #218838;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .topbar a {
+            color: #218838;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .dashboard {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #218838, #43a65b);
+            color: white;
+            padding: 38px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            margin: 0 0 12px;
+            font-size: 30px;
+            color: white;
+        }
+
+        .welcome p {
+            margin: 0;
+            line-height: 1.6;
+            color: #eaf8ed;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #218838;
+        }
+
+        .card p {
+            color: #718078;
+            line-height: 1.6;
+            min-height: 48px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #218838;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .card a:hover {
+            background: #176b2c;
+        }
+
+        .account-card a {
+            background: #c62828;
+        }
+
+        .account-card a:hover {
+            background: #a51e1e;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e1eae3;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .dashboard {
+                margin-top: 25px;
+            }
+
+            .welcome {
+                padding: 28px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">FoodLoop 🌱</div>
+        <a href="{{ url_for('auth.logout') }}">Logout ↗</a>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h1>Welcome, {{ current_user.name }}! 🤝</h1>
+            <p>
+                Find surplus food and help your community.
+                Together, we can make sure good food reaches people who need it.
+            </p>
+        </section>
+
+        <h2 class="section-title">Your NGO Dashboard</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">🍱</div>
+                <h2>Available Food</h2>
+                <p>Explore food donations available near you.</p>
+                <a href="{{ url_for('ngo.available_food') }}">
+                    Browse Food →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h2>My Requests</h2>
+                <p>Track your food donation requests and their status.</p>
+                <a href="{{ url_for('ngo.my_requests') }}">
+                    View Requests →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎉</div>
+                <h2>Completed Donations</h2>
+                <p>See the food donations received by your NGO.</p>
+                <a href="{{ url_for('ngo.my_requests') }}">
+                    View History →
+                </a>
+            </div>
+
+            <div class="card account-card">
+                <div class="card-icon">⚙️</div>
+                <h2>Account Settings</h2>
+                <p>Permanently delete your FoodLoop account.</p>
+                <a href="{{ url_for('auth.delete_account') }}">
+                    Delete My Account
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>🌱 Together, we can fight food waste and feed hope!</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
+

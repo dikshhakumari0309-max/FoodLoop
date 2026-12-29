@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLoop | Food Safety Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            margin: 0;
+            padding: 25px;
+            color: #26332b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #237347;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #237347;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .report {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .report h3 {
+            margin-top: 0;
+        }
+
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+        }
+
+        .review {
+            background: #e69b20;
+        }
+
+        .resolve {
+            background: #25834d;
+        }
+
+        .dismiss {
+            background: #c74747;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Food Safety Reports</h1>
+
+    <p>Review and manage food safety complaints submitted by users.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if reports %}
+
+        {% for report in reports %}
+
+        <div class="report">
+
+            <h3>Report #{{ report.report_id }}</h3>
+
+            <p>
+                <strong>Donation ID:</strong>
+                {{ report.donation_id }}
+            </p>
+
+            <p>
+                <strong>Reporter ID:</strong>
+                {{ report.reporter_id }}
+            </p>
+
+            <p>
+                <strong>Reason:</strong>
+                {{ report.reason.replace('_', ' ').title() }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ report.description }}
+            </p>
+
+            <p>
+                <strong>Submitted:</strong>
+                {{ report.created_at }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status">
+                    {{ report.status.replace('_', ' ') }}
+                </span>
+            </p>
+
+            {% if report.status not in ['resolved', 'dismissed'] %}
+
+            <div class="actions">
+
+                <form method="POST"
+                      action="/auth/admin/report/{{ report.report_id }}/under_review">
+
+                    <button type="submit" class="review">
+                        Mark Under Review
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="/auth/admin/report/{{ report.report_id }}/resolve">
+
+                    <button type="submit" class="resolve">
+                        Resolve
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="/auth/admin/report/{{ report.report_id }}/dismiss">
+
+                    <button type="submit" class="dismiss">
+                        Dismiss
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Food Safety Reports Yet</h3>
+            <p>Reports submitted by NGOs will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+

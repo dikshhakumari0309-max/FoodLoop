@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Verification | FoodLoop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7f2;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #246b45;
+        }
+
+        .ngo-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            margin: 5px;
+        }
+
+        .approve {
+            background: #246b45;
+        }
+
+        .reject {
+            background: #c0392b;
+        }
+
+        .reconsider {
+            background: #2874a6;
+        }
+
+        .approved {
+            color: #16803d;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #b7791f;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .back {
+            color: #246b45;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>NGO Verification</h1>
+    <p>Review and manage registered NGO applications.</p>
+
+    <a class="back" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    {% for ngo in ngos %}
+
+    <div class="ngo-card">
+
+        <h3>{{ ngo.name }}</h3>
+
+        <p>Email: {{ ngo.email }}</p>
+
+        <p>Phone: {{ ngo.phone or 'Not provided' }}</p>
+
+        {% if ngo.verification_status == 'approved' %}
+
+            <p class="approved">✓ Approved NGO</p>
+
+        {% elif ngo.verification_status == 'rejected' %}
+
+            <p class="rejected">✗ Rejected Application</p>
+
+            <form method="POST"
+                  action="{{ url_for('auth.reconsider_ngo', user_id=ngo.user_id) }}">
+
+                <button type="submit" class="reconsider">
+                    Reconsider Application
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p class="pending">⏳ Pending Verification</p>
+
+            <form method="POST"
+                  action="{{ url_for('auth.approve_ngo', user_id=ngo.user_id) }}"
+                  style="display:inline;">
+
+                <button type="submit" class="approve">
+                    Approve NGO
+                </button>
+
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('auth.reject_ngo', user_id=ngo.user_id) }}"
+                  style="display:inline;">
+
+                <button type="submit" class="reject">
+                    Reject NGO
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+        <p>No NGO accounts registered yet.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery History | FoodLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            padding: 35px 20px;
+            color: #26352b;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #218838;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #68756b;
+        }
+
+        .back-link {
+            color: #218838;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .task-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .task-card h3 {
+            color: #218838;
+            margin-bottom: 20px;
+        }
+
+        .detail {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .detail strong {
+            color: #35473a;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e8f5eb;
+            color: #218838;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .empty-box h3 {
+            color: #218838;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>📦 Delivery History</h1>
+            <p class="subtitle">Your contribution to reducing food waste.</p>
+        </div>
+
+        <a class="back-link" href="{{ url_for('auth.dashboard') }}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="task-grid">
+
+        {% for task in tasks %}
+
+        <div class="task-card">
+
+            <div class="task-icon">✅</div>
+
+            <h3>Delivery #{{ task.delivery_id }}</h3>
+
+            <div class="detail">
+                <strong>Request ID:</strong>
+                {{ task.request_id }}
+            </div>
+
+            <div class="detail">
+                <strong>Pickup Status:</strong><br><br>
+                <span class="status">{{ task.pickup_status }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>Delivery Status:</strong><br><br>
+                <span class="status">{{ task.delivery_status }}</span>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-box">
+            <div style="font-size: 45px;">📦</div>
+            <h3>No Completed Deliveries Yet</h3>
+            <p>Your completed delivery records will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

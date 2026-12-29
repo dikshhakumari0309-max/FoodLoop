@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLoop | Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #e8f5ec, #f7fbf8);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(25, 80, 45, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #218838;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718078;
+            margin-bottom: 30px;
+        }
+
+        .login-card label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+            color: #34483a;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce7df;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fbfdfb;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: #218838;
+            box-shadow: 0 0 0 3px rgba(33, 136, 56, 0.10);
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 26px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #218838;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #176b2c;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 25px;
+            color: #66736a;
+        }
+
+        .bottom a {
+            color: #218838;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #fff0f0;
+            color: #a52a2a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">FoodLoop 🌱</div>
+
+        <p class="subtitle">
+            Welcome back! Login to continue making a difference.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <label>Email Address</label>
+            {{ form.email(placeholder="Enter your email") }}
+
+            <label>Password</label>
+            {{ form.password(placeholder="Enter your password") }}
+
+            <button type="submit" class="login-btn">
+                Login to FoodLoop →
+            </button>
+
+        </form>
+
+        <div class="bottom">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">Create an account</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodLoop | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f5f9f6;
+            font-family: Arial, sans-serif;
+            color: #26382c;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            color: #218838;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logout {
+            background: #c62828;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #a51e1e;
+        }
+
+        .dashboard {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1b6335, #319653);
+            color: white;
+            padding: 40px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: white;
+            margin: 0 0 12px;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #eaf8ed;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid #e5eee7;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #218838;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #718078;
+            line-height: 1.6;
+            min-height: 48px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #218838;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .card a:hover {
+            background: #176b2c;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e1eae3;
+            color: #718078;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 16px 20px;
+            }
+
+            .dashboard {
+                margin-top: 25px;
+            }
+
+            .welcome {
+                padding: 28px 22px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">FoodLoop 🌱 | Admin</div>
+        <a class="logout" href="{{ url_for('auth.logout') }}">Logout ↗</a>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h1>Welcome, Administrator! 👋</h1>
+            <p>
+                Manage your FoodLoop platform, monitor donations,
+                verify NGOs and help maintain food safety.
+            </p>
+        </section>
+
+        <h2 class="section-title">Platform Management</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h2>User Management</h2>
+                <p>View and manage registered FoodLoop users.</p>
+                <a href="{{ url_for('auth.admin_users') }}">
+                    Manage Users →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h2>NGO Verification</h2>
+                <p>Review, approve or reject NGO applications.</p>
+                <a href="{{ url_for('auth.admin_ngos') }}">
+                    Verify NGOs →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍱</div>
+                <h2>Donation Monitoring</h2>
+                <p>Monitor food donations and requests across the platform.</p>
+                <a href="{{ url_for('auth.admin_donations') }}">
+                    View Donations →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h2>Food Safety Reports</h2>
+                <p>Review and manage reports about unsafe food.</p>
+                <a href="{{ url_for('auth.admin_reports') }}">
+                    View Reports →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h2>Admin Analytics</h2>
+                <p>Explore platform statistics and donation activity.</p>
+                <a href="{{ url_for('auth.admin_analytics') }}">
+                    View Analytics →
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>🌱 FoodLoop Administration – Making food sharing better.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
+
+
+
+

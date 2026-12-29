@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Requests | FoodLoop</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7f2;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        h1 {
+            color: #247a45;
+        }
+
+        .request-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .pending {
+            color: #d68b00;
+        }
+
+        .approved {
+            color: #218838;
+        }
+
+        .rejected {
+            color: #dc3545;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .approve {
+            background: #218838;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #247a45;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Incoming Donation Requests</h1>
+    <p>Review food requests received from NGOs.</p>
+
+    {% for item in requests_list %}
+
+    <div class="request-card">
+
+        <h2>{{ item.donation.food_name }}</h2>
+
+        <p>
+            <strong>NGO Name:</strong>
+            {{ item.ngo.name }}
+        </p>
+
+        <p>
+            <strong>NGO Email:</strong>
+            {{ item.ngo.email }}
+        </p>
+
+        <p>
+            <strong>NGO Verification:</strong>
+
+            {% if item.ngo.is_verified %}
+                <span style="color: green;">✓ Verified NGO</span>
+            {% else %}
+                <span style="color: orange;">Not Verified</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Quantity Requested:</strong>
+            {{ item.quantity_requested }}
+        </p>
+
+        <p>
+            <strong>Request Date:</strong>
+            {{ item.requested_at }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status {{ item.status }}">
+                {{ item.status }}
+            </span>
+        </p>
+
+        {% if item.status == "pending" %}
+
+        <form method="POST"
+              action="{{ url_for('donor.manage_request',
+              request_id=item.request_id, action='approve') }}"
+              style="display:inline;">
+
+            <button class="approve" type="submit">
+                Approve
+            </button>
+
+        </form>
+
+        <form method="POST"
+              action="{{ url_for('donor.manage_request',
+              request_id=item.request_id, action='reject') }}"
+              style="display:inline;">
+
+            <button class="reject" type="submit">
+                Reject
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No donation requests yet.</h3>
+        <p>NGO requests will appear here when they request your food.</p>
+    </div>
+
+    {% endfor %}
+
+    <a class="back" href="{{ url_for('auth.dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</body>
+</html>
