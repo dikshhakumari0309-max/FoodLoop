@@ -99,4 +99,4 @@ GitHub: https://github.com/dikshhakumari0309-max
 
 ### FoodLoop Homepage
 
-![FoodLoop Homepage](Screenshot%202026-12-29%20232559.png))
+![FoodLoop Homepage](Screenshot%202026-12-29%20232559.png)
