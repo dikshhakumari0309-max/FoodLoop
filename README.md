@@ -24,7 +24,6 @@ The platform allows donors to share surplus food, NGOs to request available dona
 - SQLAlchemy
 - HTML
 - CSS
-- Bootstrap (if used)
 
 ## Project Structure
 
@@ -95,3 +94,9 @@ Dikshha Kumari
 B.Tech Computer Science and Engineering
 
 GitHub: https://github.com/dikshhakumari0309-max
+
+## Screenshots
+
+### FoodLoop Homepage
+
+![FoodLoop Homepage](screenshots/homepage.webp)
