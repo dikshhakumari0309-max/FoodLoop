@@ -45,5 +45,11 @@ def create_app():
     from app.ngo.routes import ngo
     app.register_blueprint(ngo, url_prefix="/ngo")
 
+    # Create missing database tables
+    with app.app_context():
+        db.create_all()
+        print("FoodLoop database tables checked successfully!")
+
     return app
+
 
