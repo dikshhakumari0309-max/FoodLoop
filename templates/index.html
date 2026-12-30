@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,6 +13,7 @@
     <style>
         .hero {
             justify-content: space-between;
+            align-items: center;
             gap: 50px;
             min-height: 570px;
         }
@@ -22,54 +23,22 @@
         }
 
         .hero-visual {
-            flex: 0 1 420px;
+            flex: 0 1 520px;
             min-height: 360px;
-            background: linear-gradient(145deg, #218653, #155c38);
-            border-radius: 28px;
-            padding: 35px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            box-shadow: 0 20px 45px rgba(33, 134, 83, 0.18);
-            position: relative;
+            padding: 0;
             overflow: hidden;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(33, 134, 83, 0.18);
+            background: #e8f3eb;
         }
 
-        .hero-visual::before {
-            content: "";
-            position: absolute;
-            width: 230px;
-            height: 230px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            top: -90px;
-            right: -70px;
-        }
-
-        .food-icon {
-            font-size: 75px;
-            margin-bottom: 20px;
-        }
-
-        .hero-visual h2 {
-            font-size: 28px;
-            margin-bottom: 12px;
-        }
-
-        .hero-visual p {
-            color: #e1f3e7;
-            line-height: 1.7;
-        }
-
-        .hero-label {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            padding: 9px 15px;
-            border-radius: 30px;
-            margin-top: 25px;
-            width: fit-content;
-            font-size: 13px;
+        .homepage-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            object-fit: cover;
+            border-radius: 28px;
         }
 
         .about {
@@ -110,6 +79,7 @@
 
         .join {
             padding: 75px 20px;
+            text-align: center;
         }
 
         .join h2 {
@@ -118,6 +88,7 @@
 
         .join p {
             line-height: 1.8;
+            margin-bottom: 25px;
         }
 
         .footer-links {
@@ -138,6 +109,11 @@
 
             .hero-visual {
                 flex: auto;
+                width: 100%;
+                min-height: 280px;
+            }
+
+            .homepage-image {
                 min-height: 280px;
             }
         }
@@ -227,24 +203,14 @@
         </div>
 
 
-        <!-- HERO VISUAL -->
+        <!-- HOMEPAGE IMAGE -->
         <div class="hero-visual">
 
-            <div class="food-icon">🥗</div>
-
-            <h2>
-                Share More.
-                Waste Less.
-            </h2>
-
-            <p>
-                Turn surplus food into meaningful meals.
-                Together, we can make every contribution count.
-            </p>
-
-            <div class="hero-label">
-                🌱 Building a sustainable community
-            </div>
+            <img
+                src="{{ url_for('static', filename='images/homepage.webp') }}"
+                alt="FoodLoop - Share Food, Share Hope"
+                class="homepage-image"
+            >
 
         </div>
 
@@ -291,9 +257,7 @@
 
                 <div class="impact-icon">🍱</div>
 
-                <h3>
-                    Food Donation
-                </h3>
+                <h3>Food Donation</h3>
 
                 <p>
                     Donors can share surplus food and help
@@ -307,9 +271,7 @@
 
                 <div class="impact-icon">🤝</div>
 
-                <h3>
-                    NGO Connection
-                </h3>
+                <h3>NGO Connection</h3>
 
                 <p>
                     Verified NGOs can discover available food
@@ -323,9 +285,7 @@
 
                 <div class="impact-icon">🚚</div>
 
-                <h3>
-                    Volunteer Support
-                </h3>
+                <h3>Volunteer Support</h3>
 
                 <p>
                     Volunteers help coordinate food collection
@@ -387,3 +347,4 @@
 
 </body>
 </html>
+```
